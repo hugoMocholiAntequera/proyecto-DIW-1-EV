@@ -1,0 +1,497 @@
+/* Estilos generales */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #0a0a2a 0%, #1a1a4b 50%, #2d1b69 100%);
+  color: #ffffff;
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+.App {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Header con efecto Star Wars */
+.app-header {
+  text-align: center;
+  margin-bottom: 40px;
+  padding: 40px 30px;
+  background: linear-gradient(135deg, 
+    rgba(255, 215, 0, 0.1) 0%, 
+    rgba(255, 107, 107, 0.1) 50%, 
+    rgba(74, 144, 226, 0.1) 100%);
+  border-radius: 20px;
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.app-header::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(45deg, 
+    transparent 0%, 
+    rgba(255, 215, 0, 0.1) 50%, 
+    transparent 100%);
+  animation: shine 6s infinite linear;
+}
+
+@keyframes shine {
+  0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+  100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+}
+
+.app-header h1 {
+  font-size: 3.5rem;
+  margin-bottom: 15px;
+  background: linear-gradient(45deg, #ffd700, #ff6b6b, #45b7d1, #96ceb4);
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradientShift 4s ease infinite;
+  text-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.app-header p {
+  font-size: 1.3rem;
+  opacity: 0.9;
+  color: #e0e0ff;
+  font-weight: 300;
+  letter-spacing: 1px;
+}
+
+/* Barra de búsqueda mejorada */
+.search-bar {
+  display: flex;
+  gap: 30px;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+}
+
+.search-input-group {
+  flex: 1;
+  min-width: 300px;
+  max-width: 500px;
+  position: relative;
+}
+
+.search-input {
+  width: 100%;
+  padding: 18px 25px;
+  border: 2px solid rgba(255, 215, 0, 0.3);
+  border-radius: 35px;
+  background: rgba(255, 255, 255, 0.08);
+  color: white;
+  font-size: 1.1rem;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.search-input::placeholder {
+  color: #b0b0ff;
+  font-weight: 300;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: #ffd700;
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 0 30px rgba(255, 215, 0, 0.4);
+  transform: translateY(-2px);
+}
+
+.filter-group {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-weight: 600;
+  color: #ffd700;
+}
+
+.filter-select {
+  padding: 16px 25px;
+  border: 2px solid rgba(255, 215, 0, 0.3);
+  border-radius: 25px;
+  background: rgba(255, 255, 255, 0.08);
+  color: white;
+  backdrop-filter: blur(10px);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 1rem;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.filter-select:focus {
+  outline: none;
+  border-color: #ffd700;
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+}
+
+.filter-select option {
+  background: #1a1a4b;
+  color: white;
+}
+
+/* Estadísticas con diseño mejorado */
+.stats {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 40px;
+  padding: 25px;
+  background: linear-gradient(135deg, 
+    rgba(255, 215, 0, 0.1) 0%, 
+    rgba(74, 144, 226, 0.1) 100%);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  font-size: 1.2rem;
+  backdrop-filter: blur(10px);
+}
+
+.stats p {
+  margin: 0;
+  font-weight: 600;
+  color: #e0e0ff;
+}
+
+.stats p:last-child {
+  color: #ff6b6b;
+}
+
+/* Lista de personajes */
+.character-list h2 {
+  text-align: center;
+  margin-bottom: 50px;
+  font-size: 2.8rem;
+  color: #ffd700;
+  text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.characters-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+  gap: 35px;
+  padding: 10px;
+}
+
+/* Tarjetas de personajes mejoradas */
+.character-card {
+  background: linear-gradient(135deg, 
+    rgba(255, 255, 255, 0.1) 0%, 
+    rgba(255, 255, 255, 0.05) 100%);
+  border-radius: 25px;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  position: relative;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.character-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #ffd700, #ff6b6b, #45b7d1);
+  z-index: 2;
+}
+
+.character-card:hover {
+  transform: translateY(-12px) scale(1.02);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  border-color: rgba(255, 215, 0, 0.5);
+}
+
+.light-side {
+  border-left: 6px solid #4A90E2;
+}
+
+.light-side::before {
+  background: linear-gradient(90deg, #4A90E2, #45B7D1, #96CEB4);
+}
+
+.dark-side {
+  border-left: 6px solid #FF6B6B;
+}
+
+.dark-side::before {
+  background: linear-gradient(90deg, #FF6B6B, #C44569, #786FA6);
+}
+
+.card-header {
+  position: relative;
+  background: rgba(0, 0, 0, 0.4);
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 200px;
+}
+
+.character-image {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.3));
+  transition: all 0.3s ease;
+}
+
+.character-card:hover .character-image {
+  transform: scale(1.1);
+  filter: drop-shadow(0 0 30px rgba(255, 215, 0, 0.6));
+}
+
+.favorite-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: rgba(0, 0, 0, 0.8);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  width: 55px;
+  height: 55px;
+  font-size: 1.6rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(10px);
+}
+
+.favorite-btn:hover {
+  background: rgba(255, 215, 0, 0.2);
+  border-color: #ffd700;
+  transform: scale(1.15);
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+}
+
+.favorite-btn.favorited {
+  background: rgba(255, 215, 0, 0.3);
+  border-color: gold;
+  box-shadow: 0 0 25px rgba(255, 215, 0, 0.6);
+}
+
+.card-content {
+  padding: 30px;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.character-name {
+  font-size: 1.8rem;
+  margin-bottom: 20px;
+  color: #ffd700;
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.character-film {
+  font-weight: 600;
+  margin-bottom: 15px;
+  color: #45B7D1;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.character-film::before {
+  content: '🎬';
+  font-size: 1.2rem;
+}
+
+.character-side {
+  margin-bottom: 20px;
+  font-style: italic;
+  font-size: 1.1rem;
+  padding: 12px 20px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 15px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+}
+
+.character-description {
+  line-height: 1.7;
+  opacity: 0.9;
+  font-size: 1.05rem;
+  color: #e0e0ff;
+  text-align: justify;
+}
+
+/* Sin resultados con diseño mejorado */
+.no-results {
+  text-align: center;
+  padding: 100px 40px;
+  background: linear-gradient(135deg, 
+    rgba(255, 107, 107, 0.1) 0%, 
+    rgba(255, 215, 0, 0.1) 100%);
+  border-radius: 25px;
+  margin-top: 40px;
+  border: 2px dashed rgba(255, 107, 107, 0.3);
+  backdrop-filter: blur(10px);
+}
+
+.no-results h3 {
+  color: #ff6b6b;
+  margin-bottom: 25px;
+  font-size: 2.2rem;
+  text-shadow: 0 0 10px rgba(255, 107, 107, 0.3);
+}
+
+.no-results p {
+  font-size: 1.3rem;
+  opacity: 0.8;
+  color: #e0e0ff;
+}
+
+/* Efectos de partículas para el fondo (opcional) */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(circle at 20% 80%, rgba(255, 215, 0, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(74, 144, 226, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 40% 40%, rgba(255, 107, 107, 0.1) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Responsive mejorado */
+@media (max-width: 768px) {
+  .App {
+    padding: 15px;
+  }
+  
+  .search-bar {
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+  }
+  
+  .search-input-group {
+    min-width: auto;
+    width: 100%;
+  }
+  
+  .characters-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+  
+  .stats {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+    padding: 20px;
+  }
+  
+  .app-header h1 {
+    font-size: 2.5rem;
+  }
+  
+  .app-header p {
+    font-size: 1.1rem;
+  }
+  
+  .character-list h2 {
+    font-size: 2.2rem;
+  }
+  
+  .app-header {
+    padding: 30px 20px;
+  }
+  
+  .search-input,
+  .filter-select {
+    padding: 16px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 10px;
+  }
+  
+  .app-header h1 {
+    font-size: 2rem;
+  }
+  
+  .character-name {
+    font-size: 1.5rem;
+  }
+  
+  .card-content {
+    padding: 20px;
+  }
+  
+  .characters-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .character-card {
+    margin: 0 10px;
+  }
+}
+
+/* Scrollbar personalizado */
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(45deg, #ffd700, #ff6b6b);
+  border-radius: 10px;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(45deg, #ffed4e, #ff8a8a);
+}
